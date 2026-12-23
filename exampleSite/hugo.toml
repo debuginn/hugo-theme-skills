@@ -13,8 +13,8 @@ defaultContentLanguageInSubdir = false
 
 [languages]
   [languages.en]
-    languageName = "English"
-    languageCode = "en"
+    label = "English"
+    locale = "en"
     weight = 1
     contentDir = "content"
     title = "AI Skills & Tools"
@@ -23,8 +23,8 @@ defaultContentLanguageInSubdir = false
       langLabel = "EN"
       siteDescription = "A set of lightweight creative utilities for generating share posters and blog covers. No install needed — open and use."
   [languages.zh]
-    languageName = "中文"
-    languageCode = "zh-CN"
+    label = "中文"
+    locale = "zh-CN"
     weight = 2
     contentDir = "content/zh"
     title = "AI Skills & Tools 工具站"

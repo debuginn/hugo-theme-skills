@@ -21,8 +21,8 @@
 
 ## Requirements
 
-- Hugo `>= 0.115.0` (extended recommended)
-- Go `>= 1.21` (required for Hugo Module)
+- Hugo `>= 0.115.0` (the example-site deployment uses `0.173.0`; Hugo 0.170.0+ no longer requires a separate extended edition)
+- Go `>= 1.25.6` (for Hugo Module; matches `go.mod`)
 
 ## Install
 
@@ -91,8 +91,8 @@ defaultContentLanguageInSubdir = false
 
 [languages]
   [languages.en]
-    languageName = "English"
-    languageCode = "en"
+    label = "English"
+    locale = "en"
     weight = 1
     contentDir = "content"
     title = "My Skills & Tools"
@@ -101,8 +101,8 @@ defaultContentLanguageInSubdir = false
       langLabel = "EN"
       siteDescription = "A portal for my tools and skills."
   [languages.zh]
-    languageName = "中文"
-    languageCode = "zh-CN"
+    label = "中文"
+    locale = "zh-CN"
     weight = 2
     contentDir = "content/zh"
     title = "我的工具站"
@@ -121,11 +121,15 @@ defaultContentLanguageInSubdir = false
   installCmd = "/plugin marketplace add yourname/skills"
 ```
 
-Run the example site locally:
+The configuration above uses the current language keys. With Hugo 0.115.0–0.157.x, use `languageName` in place of `label` and `languageCode` in place of `locale`. The legacy keys were removed in newer Hugo versions.
+
+Run the example site locally against the checked-out theme:
 
 ```bash
-cd exampleSite && hugo server
+HUGO_MODULE_REPLACEMENTS="github.com/debuginn/hugo-theme-skills -> $(pwd)" hugo server --source exampleSite
 ```
+
+To run the compatibility smoke test with the Hugo binary on your PATH, use `scripts/check-hugo.sh` (or `scripts/check-hugo.sh legacy` on Hugo < 0.158.0). This verifies both language routes, the canvas templates, RSS and static assets against the local checkout.
 
 ## Content Model
 

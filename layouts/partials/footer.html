@@ -4,7 +4,7 @@
 {{- $twitterURL := .Site.Params.twitterURL | default "" -}}
 {{- $telegramURL := .Site.Params.telegramURL | default "" -}}
 {{- $wechatQR := .Site.Params.wechatQR | default "" -}}
-{{- $lang := .Site.Language.Lang -}}
+{{- $lang := partial "language-key.html" . -}}
 {{- $isZh := eq $lang "zh" -}}
 {{- $homeURL := cond $isZh "/zh/" "/" -}}
 {{- $otherLangHref := cond $isZh "/" "/zh/" -}}

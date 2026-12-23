@@ -21,8 +21,8 @@
 
 ## 环境要求
 
-- Hugo `>= 0.115.0`（建议使用 extended 版本）
-- Go `>= 1.21`（Hugo Module 依赖）
+- Hugo `>= 0.115.0`（示例站点部署使用 `0.173.0`；Hugo 0.170.0 起无需单独的 Extended 版本）
+- Go `>= 1.25.6`（Hugo Module 所需，与 `go.mod` 一致）
 
 ## 安装
 
@@ -91,8 +91,8 @@ defaultContentLanguageInSubdir = false
 
 [languages]
   [languages.en]
-    languageName = "English"
-    languageCode = "en"
+    label = "English"
+    locale = "en"
     weight = 1
     contentDir = "content"
     title = "My Skills & Tools"
@@ -101,8 +101,8 @@ defaultContentLanguageInSubdir = false
       langLabel = "EN"
       siteDescription = "A portal for my tools and skills."
   [languages.zh]
-    languageName = "中文"
-    languageCode = "zh-CN"
+    label = "中文"
+    locale = "zh-CN"
     weight = 2
     contentDir = "content/zh"
     title = "我的工具站"
@@ -121,11 +121,15 @@ defaultContentLanguageInSubdir = false
   installCmd = "/plugin marketplace add yourname/skills"
 ```
 
-本地运行示例站点：
+上述配置使用新版语言字段。Hugo 0.115.0–0.157.x 需将 `label` 改为 `languageName`、`locale` 改为 `languageCode`；新版 Hugo 已移除这两个旧字段。
+
+本地运行示例站点（使用当前检出的主题代码）：
 
 ```bash
-cd exampleSite && hugo server
+HUGO_MODULE_REPLACEMENTS="github.com/debuginn/hugo-theme-skills -> $(pwd)" hugo server --source exampleSite
 ```
+
+使用 `scripts/check-hugo.sh` 可在本地运行兼容性检查（Hugo < 0.158.0 使用 `scripts/check-hugo.sh legacy`），验证中英文路由、画布模板、RSS 与静态文件。
 
 ## 内容模型
 

@@ -4,19 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-All commands run from `exampleSite/`:
+Run these commands from the repository root, using the checked-out theme rather than the previous module version:
 
 ```bash
-cd exampleSite && hugo server          # Start dev server at localhost:1313
-cd exampleSite && hugo server -D       # Include draft content
-cd exampleSite && hugo                 # Build static output to exampleSite/public/
+export HUGO_MODULE_REPLACEMENTS="github.com/debuginn/hugo-theme-skills -> $(pwd)"
+hugo server --source exampleSite      # Start dev server at localhost:1313
+hugo server --source exampleSite -D   # Include draft content
+hugo --source exampleSite             # Build static output to exampleSite/public/
+scripts/check-hugo.sh                  # Compatibility smoke test
 ```
 
 No build pipeline, no Node.js dependencies — pure Hugo + vanilla JS/CSS.
 
 ## Architecture Overview
 
-This is a Hugo theme (`hugo-theme-skills`) for hosting interactive Canvas-based tool portals with a terminal/CLI aesthetic. Minimum Hugo version: 0.115.0.
+This is a Hugo theme (`hugo-theme-skills`) for hosting interactive Canvas-based tool portals with a terminal/CLI aesthetic. Minimum Hugo theme version: 0.115.0 (use legacy language config keys before Hugo 0.158.0); current example-site deployment: 0.173.0.
 
 ### Content Model
 
