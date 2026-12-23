@@ -1,0 +1,8 @@
+{{- /* The language key was renamed from Lang to Name in Hugo 0.158.0. */ -}}
+{{- $key := "" -}}
+{{- if ge hugo.Version "0.158.0" -}}
+  {{- $key = .Language.Name -}}
+{{- else -}}
+  {{- $key = .Language.Lang -}}
+{{- end -}}
+{{- return $key -}}

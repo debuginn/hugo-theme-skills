@@ -1,0 +1,43 @@
+name: Hugo compatibility
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - hugo: "0.115.0"
+            extended: true
+            config: legacy
+          - hugo: "0.147.1"
+            extended: true
+            config: legacy
+          - hugo: "0.173.0"
+            extended: false
+            config: modern
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: exampleSite/go.mod
+          cache-dependency-path: exampleSite/go.sum
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ matrix.hugo }}
+          extended: ${{ matrix.extended }}
+      - name: Build and verify example
+        run: scripts/check-hugo.sh "${{ matrix.config }}"

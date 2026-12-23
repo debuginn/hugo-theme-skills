@@ -34,7 +34,7 @@
         <span></span>
         <span></span>
       </div>
-      <p class="panel-path">{{ i18n "panel_config" }}{{ .Params.slug | default .Slug }}</p>
+      <p class="panel-path">{{ i18n "panel_config" }}{{ .Slug }}</p>
       <h1>{{ .Title }}</h1>
       <p class="panel-desc">{{ .Params.desc | default .Summary }}</p>
 
@@ -75,7 +75,7 @@
         <span></span>
         <span></span>
       </div>
-      <p class="modal-path">$ background: {{ .Params.slug | default .Slug }}</p>
+      <p class="modal-path">$ background: {{ .Slug }}</p>
       <div class="modal-head">
         <h2 id="colorModalTitle">{{ i18n "choose_bg_color" }}</h2>
       </div>
@@ -111,7 +111,7 @@
         <span></span>
         <span></span>
       </div>
-      <p class="modal-path">$ install: ~/tools/{{ $.Params.slug | default $.Slug }}</p>
+      <p class="modal-path">$ install: ~/tools/{{ $.Slug }}</p>
       <div class="modal-head">
         <h2 id="installSkillModalTitle" class="card-back-title" style="margin:0">Install Skill</h2>
       </div>

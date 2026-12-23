@@ -2,7 +2,7 @@
 {{- $blogURL := .Site.Params.blogURL | default "https://blog.debuginn.com/" -}}
 {{- $githubURL := .Site.Params.githubURL | default "https://github.com/debuginn" -}}
 {{- $brandName := .Site.Language.Params.brandName | default .Site.Params.brandName | default .Site.Title -}}
-{{- $lang := .Site.Language.Lang -}}
+{{- $lang := partial "language-key.html" . -}}
 {{- $isZh := eq $lang "zh" -}}
 {{- $homeURL := cond $isZh "/zh/" "/" -}}
 {{- $otherLangHref := cond $isZh "/" "/zh/" -}}

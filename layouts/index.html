@@ -2,7 +2,7 @@
 
 {{ define "main" }}
 {{- $logoImage := .Site.Params.logoImage | default "/img/logo.jpg" -}}
-{{- $lang := .Site.Language.Lang -}}
+{{- $lang := partial "language-key.html" . -}}
 {{- $isZh := eq $lang "zh" -}}
 {{- $tools := sort (where (where .Site.Pages "Section" "tools") "Kind" "page") "Params.weight" -}}
 {{- $toolCount := len $tools -}}
