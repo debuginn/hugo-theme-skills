@@ -1,8 +1,4 @@
 {{- $version := .version | default "" -}}
 {{- if findRE `^[0-9]{8}[a-f0-9]{7,}$` $version -}}
-  {{- $label := cond (hasPrefix site.Language.Lang "zh") "构建版本" "Build version" -}}
-  <span class="build-version" data-build-version>
-    <button class="build-version-trigger" type="button" aria-label="{{ $label }}" aria-expanded="false" aria-describedby="{{ .id }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
-    <span class="build-version-tooltip" id="{{ .id }}" role="tooltip">{{ substr $version 8 }}</span>
-  </span>
+  <span class="build-version-id">{{ substr $version 8 }}</span>
 {{- end -}}

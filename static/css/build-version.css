@@ -1,9 +1,1 @@
-.build-version { position: relative; display: inline-flex; vertical-align: middle; margin-inline-start: .25em; color: inherit; }
-.build-version-trigger { display: inline-grid; place-items: center; padding: 3px; width: 22px; height: 22px; border: 0; border-radius: 6px; color: inherit; background: transparent; cursor: pointer; font: inherit; opacity: .76; }
-.build-version-trigger:hover, .build-version-trigger:focus-visible { opacity: 1; }
-.build-version-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
-.build-version-tooltip { position: absolute; z-index: 40; inset-block-end: calc(100% + 5px); inset-inline-end: 0; padding: 5px 8px; border-radius: 5px; background: #24262b; color: #fff; box-shadow: 0 3px 12px rgb(0 0 0 / .22); font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s ease; }
-@media (hover: hover) { .build-version:not([data-dismissed]):hover .build-version-tooltip { visibility: visible; opacity: 1; } }
-.build-version:not([data-dismissed]) .build-version-trigger:focus-visible + .build-version-tooltip,
-.build-version:not([data-dismissed]) .build-version-trigger[aria-expanded="true"] + .build-version-tooltip { visibility: visible; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .build-version-tooltip { transition: none; } }
+.build-version-id { display: inline-block; margin-inline-start: .4em; color: inherit; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; white-space: nowrap; }
