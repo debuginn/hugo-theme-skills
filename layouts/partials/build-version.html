@@ -1,4 +1,0 @@
-{{- $version := .version | default "" -}}
-{{- if findRE `^[0-9]{8}[a-f0-9]{7,}$` $version -}}
-  <span class="build-version-id">{{ substr $version 8 }}</span>
-{{- end -}}

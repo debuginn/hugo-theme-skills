@@ -116,9 +116,7 @@
     gtag('config', '{{ . }}');
   </script>
   {{- end }}
-{{- if site.Params.buildVersion }}
-  <link rel="stylesheet" href="{{ "css/build-version.css" | relURL }}">
-{{- end }}
+
 </head>
 <body>
   {{ partial "header.html" . }}

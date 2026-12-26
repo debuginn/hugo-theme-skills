@@ -28,8 +28,7 @@ checkout to generate the version; create a new annotated tag for that commit
 only after checks pass. Existing tags remain valid and must not be moved.
 
 Website builds may provide `params.buildVersion` as the full date+commit value.
-The footer displays only the Git short ID as plain text. The complete dated
-version remains available to build tooling.
+The build identifier is kept in build metadata and is not displayed in the website footer.
 
 Hugo/Go module consumers can pin the exact commit (Go will resolve it to a
 valid pseudo-version). Existing semantic tags continue to resolve; the public
