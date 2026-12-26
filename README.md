@@ -27,6 +27,10 @@ from the exact checked-out revision. Run `scripts/release-version.sh` from the
 checkout to generate the version; create a new annotated tag for that commit
 only after checks pass. Existing tags remain valid and must not be moved.
 
+Website builds may provide `params.buildVersion` as the full date+commit value.
+The footer renders only a compact info icon; hover, keyboard focus, or tap reveals
+the Git short ID. No version badge or default visible version text is added.
+
 Hugo/Go module consumers can pin the exact commit (Go will resolve it to a
 valid pseudo-version). Existing semantic tags continue to resolve; the public
 release identifier does not replace Hugo's compatibility minimum or Go's
