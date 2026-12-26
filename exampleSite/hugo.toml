@@ -35,6 +35,7 @@ defaultContentLanguageInSubdir = false
       siteDescription = "一套轻量级创意工具，用于生成分享海报和博客封面图。无需安装，打开即用。"
 
 [params]
+  buildVersion = ""
   brandName = "DebugInn"
   logoImage = "/img/logo.png"
   ogImage = "/img/logo.png"

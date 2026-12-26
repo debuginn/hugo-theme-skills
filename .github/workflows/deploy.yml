@@ -42,11 +42,7 @@ jobs:
             hugo-resources-
 
       - name: Build site
-        env:
-          HUGO_MODULE_REPLACEMENTS: "github.com/debuginn/hugo-theme-skills -> ${{ github.workspace }}"
-        run: |
-          cd exampleSite
-          hugo --minify --gc
+        run: scripts/build-example.sh
 
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
