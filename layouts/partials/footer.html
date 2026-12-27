@@ -12,7 +12,7 @@
 {{- $otherLangLabel := cond $isZh "EN" "中文" -}}
 {{- $currentLangLabel := cond $isZh "中文" "EN" -}}
 {{- $copyright := .Site.Params.copyright | default "Open source, freely shared." -}}
-{{- $themeName := "hugo-theme-skills" -}}
+{{- $themeName := "Skills" -}}
 {{- $themeURL := "https://github.com/debuginn/hugo-theme-skills" -}}
 <footer class="footer">
   <div class="container">
@@ -91,7 +91,7 @@
       </div>
       <div class="footer-meta">
         <p>{{ $copyright }}</p>
-        <p class="footer-credit">Built with ♥ by <a href="{{ $blogURL }}" target="_blank" rel="noopener">Debuginn</a>. Theme <a href="{{ $themeURL }}" target="_blank" rel="noopener">{{ $themeName }}</a>.</p>
+        <p class="footer-credit">Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>, theme <a href="{{ $themeURL }}" target="_blank" rel="noopener">{{ $themeName }}</a> designed by <a href="{{ $blogURL }}" target="_blank" rel="noopener">Debuginn</a>.</p>
       </div>
     </div>
     </div>
