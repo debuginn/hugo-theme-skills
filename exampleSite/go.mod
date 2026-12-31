@@ -2,4 +2,4 @@ module github.com/debuginn/hugo-theme-skills/exampleSite
 
 go 1.25.6
 
-require github.com/debuginn/hugo-theme-skills v0.0.0-20261229091717-eed4f788543a // indirect
+require github.com/debuginn/hugo-theme-skills v0.0.0-20261230090718-bd54009bc0de // indirect
